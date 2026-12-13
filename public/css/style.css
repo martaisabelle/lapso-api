@@ -274,10 +274,26 @@ details ol li:last-child {
 
 footer {
   text-align: center;
-  padding: 2rem;
-  font-size: 0.68rem;
+  padding: 2.2rem 2rem 2.4rem;
+  border-top: 1px solid var(--borda);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.footer-brand {
+  color: var(--preto);
+  font-size: 0.78rem;
+  font-weight: normal;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+}
+
+.footer-sub {
+  color: var(--cinza);
+  font-size: 0.58rem;
+  font-weight: normal;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--cinza);
-  border-top: 1px solid var(--borda);
 }
