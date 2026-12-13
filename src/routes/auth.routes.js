@@ -3,6 +3,9 @@
 import { Router } from 'express';
 import AuthController from '../controllers/auth.controller.js';
 
+import { registerValidator, loginValidator } from '../validators/auth.validator.js';
+import { handleValidationErrors } from '../middlewares/validation.middleware.js';
+
 const router = Router();
 
 /**
@@ -21,20 +24,22 @@ const router = Router();
  *             properties:
  *               nome:
  *                 type: string
- *                 example: Admin Lapso
+ *                 example: Usuario Lapso
  *               email:
  *                 type: string
- *                 example: admin@lapso.com
+ *                 example: usuario@example.com
  *               senha:
  *                 type: string
- *                 example: admin123
+ *                 example: SuaSenhaSegura123
  *     responses:
  *       201:
  *         description: Usuário criado com sucesso
  *       400:
  *         description: Dados inválidos
+ *       409:
+ *         description: Email já cadastrado
  */
-router.post('/register', AuthController.register);
+router.post('/register', registerValidator, handleValidationErrors, AuthController.register);
 
 /**
  * @swagger
@@ -52,16 +57,18 @@ router.post('/register', AuthController.register);
  *             properties:
  *               email:
  *                 type: string
- *                 example: admin@lapso.com
+ *                 example: usuario@example.com
  *               senha:
  *                 type: string
- *                 example: admin123
+ *                 example: SuaSenhaSegura123
  *     responses:
  *       200:
  *         description: Login realizado com sucesso
+ *       400:
+ *         description: Dados inválidos
  *       401:
  *         description: Credenciais inválidas
  */
-router.post('/login', AuthController.login);
+router.post('/login', loginValidator, handleValidationErrors, AuthController.login);
 
 export default router;

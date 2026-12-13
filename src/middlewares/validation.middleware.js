@@ -10,7 +10,7 @@ export const handleValidationErrors = (req, res, next) => {
       status: 'error',
       statusCode: 400,
       message: 'Dados inválidos.',
-      erros: erros.array(),
+      erros: erros.array().map(({ value, ...erro }) => erro),
     });
   }
 
