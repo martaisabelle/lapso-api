@@ -12,6 +12,7 @@ class AuthService {
     const senhaHash = await bcrypt.hash(userData.senha, 10);
     return await userRepository.create({
       ...userData,
+      role: "user",
       senha: senhaHash,
     });
   }

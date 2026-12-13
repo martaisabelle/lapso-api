@@ -28,10 +28,6 @@ const router = Router();
  *               senha:
  *                 type: string
  *                 example: admin123
- *               role:
- *                 type: string
- *                 enum: [user, admin]
- *                 example: admin
  *     responses:
  *       201:
  *         description: Usuário criado com sucesso
