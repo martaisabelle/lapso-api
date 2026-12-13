@@ -6,7 +6,7 @@
 // Aula 19: autorização por papéis (RBAC)
 import { Router } from 'express';
 import ReservaController from '../controllers/reserva.controller.js';
-import { createReservaValidation, reservaIdValidation } from '../validators/reserva.validator.js';
+import { createReservaValidation, updateReservaValidation, reservaIdValidation } from '../validators/reserva.validator.js';
 import { handleValidationErrors } from '../middlewares/validation.middleware.js';
 import authMiddleware from '../middlewares/auth.middleware.js';
 import checkRole from '../middlewares/permission.middleware.js';
@@ -19,11 +19,13 @@ const router = Router();
  *   get:
  *     summary: Lista todas as reservas
  *     tags: [Reservas]
+ *     security:
+ *       - bearerAuth: []
  *     responses:
  *       200:
  *         description: Lista de reservas retornada com sucesso
  */
-router.get('/', ReservaController.getAll);
+router.get('/', authMiddleware, checkRole('admin'), ReservaController.getAll);
 
 /**
  * @swagger
@@ -31,6 +33,8 @@ router.get('/', ReservaController.getAll);
  *   get:
  *     summary: Busca uma reserva por ID
  *     tags: [Reservas]
+ *     security:
+ *       - bearerAuth: []
  *     parameters:
  *       - in: path
  *         name: id
@@ -43,7 +47,7 @@ router.get('/', ReservaController.getAll);
  *       404:
  *         description: Reserva não encontrada
  */
-router.get('/:id', reservaIdValidation, handleValidationErrors, ReservaController.getById);
+router.get('/:id', authMiddleware, checkRole('admin'), reservaIdValidation, handleValidationErrors, ReservaController.getById);
 
 /**
  * @swagger
@@ -117,7 +121,7 @@ router.post('/', authMiddleware, checkRole('admin'), createReservaValidation, ha
  *       403:
  *         description: Acesso negado
  */
-router.put('/:id', authMiddleware, checkRole('admin'), reservaIdValidation, handleValidationErrors, ReservaController.update);
+router.put('/:id', authMiddleware, checkRole('admin'), reservaIdValidation, updateReservaValidation, handleValidationErrors, ReservaController.update);
 
 /**
  * @swagger

@@ -2,7 +2,7 @@
 import { body, param } from 'express-validator';
 import mongoose from 'mongoose';
 
-export const createReservaValidation = [
+const reservaValidation = () => [
   body('nomeCliente')
     .trim()
     .notEmpty().withMessage('O nome do cliente é obrigatório.')
@@ -44,4 +44,14 @@ export const reservaIdValidation = [
   param('id')
     .custom((value) => mongoose.Types.ObjectId.isValid(value))
     .withMessage('O ID deve ser um MongoDB ObjectId válido.'),
+];
+
+export const createReservaValidation = reservaValidation();
+
+export const updateReservaValidation = [
+  ...reservaValidation().map((validator) => validator.optional()),
+  body('status')
+    .optional()
+    .isIn(['confirmada', 'cancelada', 'pendente'])
+    .withMessage('Status invalido.'),
 ];

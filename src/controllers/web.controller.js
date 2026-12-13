@@ -1,6 +1,5 @@
 // Aula 18: WebController
 import MenuService from '../services/menu.service.js';
-import ReservaService from '../services/reserva.service.js';
 
 class WebController {
   static async listMenusPage(req, res, next) {
@@ -17,21 +16,41 @@ class WebController {
 
   static async listReservasPage(req, res, next) {
     try {
-      const reservas = await ReservaService.getAll();
-
-      const reservasComMenu = await Promise.all(
-        reservas.map(async (reserva) => {
-          try {
-            const menu = await MenuService.getById(reserva.menuId.toString());
-            const valorTotal = reserva.harmonizacao && menu.precoHarmonizacao
-              ? menu.precoHarmonizacao * reserva.numeroPessoas
-              : menu.preco * reserva.numeroPessoas;
-            return { ...reserva, nomeMenu: menu.nome, tipoMenu: menu.tipo, valorTotal };
-          } catch {
-            return { ...reserva, nomeMenu: 'Menu não encontrado', valorTotal: 0 };
-          }
-        })
-      );
+      const reservasComMenu = [
+        {
+          id: '001',
+          nomeCliente: 'Cliente 01',
+          nomeMenu: 'Lapso de Cerrado',
+          data: '2026-08-15',
+          horario: '20:00',
+          numeroPessoas: 2,
+          harmonizacao: true,
+          valorTotal: 3300,
+          status: 'confirmada'
+        },
+        {
+          id: '002',
+          nomeCliente: 'Cliente 02',
+          nomeMenu: 'Lapso de Cerrado',
+          data: '2026-08-20',
+          horario: '19:30',
+          numeroPessoas: 1,
+          harmonizacao: false,
+          valorTotal: 980,
+          status: 'confirmada'
+        },
+        {
+          id: '003',
+          nomeCliente: 'Cliente 03',
+          nomeMenu: 'Raiz',
+          data: '2026-08-21',
+          horario: '12:30',
+          numeroPessoas: 5,
+          harmonizacao: false,
+          valorTotal: 975,
+          status: 'confirmada'
+        }
+      ];
 
       res.render('reservas', {
         title: 'Reservas — Lapso',

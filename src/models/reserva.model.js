@@ -34,6 +34,17 @@ const reservaSchema = new mongoose.Schema({
     ref: 'Menu',
     required: [true, 'O menuId é obrigatório.'],
   },
+  nomeMenu: {
+    type: String,
+  },
+  tipoMenu: {
+    type: String,
+    enum: ['degustacao', 'executivo'],
+  },
+  valorTotal: {
+    type: Number,
+    min: 0,
+  },
   harmonizacao: {
     type: Boolean,
     default: false,

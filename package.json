@@ -6,7 +6,11 @@
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
-    "dev": "node --watch src/server.js"
+    "dev": "node --watch src/server.js",
+    "seed:menus": "node scripts/recuperar-menus.mjs",
+    "seed:reservas": "node scripts/recuperar-reservas.mjs",
+    "seed:usuarios": "node scripts/recuperar-usuarios.mjs",
+    "seed": "npm run seed:menus && npm run seed:reservas"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",

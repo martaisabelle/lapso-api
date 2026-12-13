@@ -3,8 +3,8 @@
 ### ============================================
 
 @baseUrl = http://localhost:3000
-@adminToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhMzMwMTEyOGYyMjBkMGQ3YWVkZGY4MiIsImVtYWlsIjoiYWRtaW5AbGFwc28uY29tIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzgxODEzNjkwLCJleHAiOjE3ODQ0MDU2OTB9.du8YO_QWo853upd3su2VNFQOiwezoOBwq19Ku600mQ4
-@userToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhMzM3ZDdjOTBiZDgxYjcwNzBhZTI2ZiIsImVtYWlsIjoidXNlckBsYXBzby5jb20iLCJyb2xlIjoidXNlciIsImlhdCI6MTc4MTgxMzcwMywiZXhwIjoxNzg0NDA1NzAzfQ.aNo0QQfiQ2Qgbg9fjskCewRXTL7S8r1F-C7o8MvfnEY
+@adminToken = SEU_TOKEN_ADMIN
+@userToken = SEU_TOKEN_USER
 @menuDegustacaoId = 6a3380c4c2544069758ef83e
 @menuExecutivoId = 6a33033e70adbcdce42fc186
 @reservaAnaLimaId = 6a33815bc2544069758ef83f
@@ -15,18 +15,8 @@
 ### 1. AUTENTICAÇÃO
 ### ============================================
 
-### 1.1 REGISTRAR ADMIN
-POST {{baseUrl}}/api/auth/register
-Content-Type: application/json
-
-{
-  "nome": "Admin Lapso",
-  "email": "admin@lapso.com",
-  "senha": "admin123",
-  "role": "admin"
-}
-
-###
+### 1.1 ADMINISTRADOR
+### Criar pelo comando npm run seed:usuarios
 
 ### 1.2 REGISTRAR USUÁRIO COMUM
 POST {{baseUrl}}/api/auth/register
@@ -35,20 +25,20 @@ Content-Type: application/json
 {
   "nome": "Usuario Comum",
   "email": "user@lapso.com",
-  "senha": "user123",
+  "senha": "SUA_SENHA",
   "role": "user"
 }
 
 ###
 
 ### 1.3 LOGIN ADMIN
-### Tokens já estão preenchidos acima — só executa se expirar
+### Copie o token retornado pelo login para a variavel correspondente
 POST {{baseUrl}}/api/auth/login
 Content-Type: application/json
 
 {
   "email": "admin@lapso.com",
-  "senha": "admin123"
+  "senha": "SUA_SENHA"
 }
 
 ###
@@ -59,7 +49,7 @@ Content-Type: application/json
 
 {
   "email": "user@lapso.com",
-  "senha": "user123"
+  "senha": "SUA_SENHA"
 }
 
 ###
@@ -252,17 +242,3 @@ Authorization: Bearer {{userToken}}
   "temporada": "verao",
   "preco": 100
 }
-
-### LIMPEZA — deletar duplicados
-DELETE {{baseUrl}}/api/reservas/6a3491df37047bc1f40f8442
-Authorization: Bearer {{adminToken}}
-
-###
-
-DELETE {{baseUrl}}/api/reservas/6a3492bf26303c63ac164030
-Authorization: Bearer {{adminToken}}
-
-###
-
-DELETE {{baseUrl}}/api/reservas/6a43821838220f511e4efd50
-Authorization: Bearer {{adminToken}}

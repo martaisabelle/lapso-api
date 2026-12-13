@@ -23,7 +23,7 @@ class ReservaRepository {
   }
 
   static async update(id, dadosAtualizados) {
-    return await Reserva.findByIdAndUpdate(id, dadosAtualizados, { new: true });
+    return await Reserva.findByIdAndUpdate(id, dadosAtualizados, { new: true, runValidators: true });
   }
 
   static async delete(id) {

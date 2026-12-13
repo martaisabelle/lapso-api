@@ -91,7 +91,47 @@ class ReservaService {
       throw error;
     }
 
-    const reservaAtualizada = await ReservaRepository.update(id, dados);
+    const camposPermitidos = [
+      'nomeCliente', 'email', 'telefone', 'data', 'horario',
+      'numeroPessoas', 'menuId', 'harmonizacao', 'restricoes', 'status'
+    ];
+
+    const alteracoes = Object.fromEntries(
+      Object.entries(dados).filter(([campo]) => camposPermitidos.includes(campo))
+    );
+
+    const recalcular = ['menuId', 'numeroPessoas', 'harmonizacao']
+      .some(campo => Object.hasOwn(alteracoes, campo));
+
+    if (recalcular) {
+      const menuId = alteracoes.menuId ?? reserva.menuId;
+      const menu = await MenuRepository.findById(menuId);
+
+      if (!menu) {
+        throw Object.assign(new Error('Menu nao encontrado.'), { statusCode: 404 });
+      }
+
+      const numeroPessoas = Number(alteracoes.numeroPessoas ?? reserva.numeroPessoas);
+      const harmonizacao = alteracoes.harmonizacao ?? reserva.harmonizacao;
+      const comHarmonizacao = harmonizacao === true || harmonizacao === 'true' || harmonizacao === '1';
+
+      if (comHarmonizacao && menu.tipo !== 'degustacao') {
+        throw Object.assign(
+          new Error('Harmonizacao indisponivel para este menu.'),
+          { statusCode: 422 }
+        );
+      }
+
+      alteracoes.nomeMenu = menu.nome;
+      alteracoes.tipoMenu = menu.tipo;
+      alteracoes.valorTotal = (
+        comHarmonizacao && menu.precoHarmonizacao
+          ? menu.precoHarmonizacao
+          : menu.preco
+      ) * numeroPessoas;
+    }
+
+    const reservaAtualizada = await ReservaRepository.update(id, alteracoes);
     return new ReservaResponseDTO(reservaAtualizada);
   }
 
